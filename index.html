@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explorador de personajes de Rick y Morty con modo oscuro, filtros y consumo de API pública."
+    />
+    <title>Explorador de Personajes | Proyecto Integrador</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="index.js"></script>
+  </head>
+  <body data-theme="light">
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="branding" aria-label="Explorador de personajes">
+        <span class="branding__emoji" aria-hidden="true">🪐</span>
+        <div class="branding__copy">
+          <p class="branding__eyebrow">Proyecto Integrador · Módulo JavaScript</p>
+          <h1 class="branding__title">Explorador de Rick and Morty</h1>
+        </div>
+      </div>
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Cambiar a modo oscuro"
+      >
+        <span class="theme-toggle__icon" aria-hidden="true">🌞</span>
+        <span class="theme-toggle__label">Modo claro</span>
+      </button>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <section class="intro">
+        <h2 class="intro__title">Descubre y filtra personajes</h2>
+        <p class="intro__copy">
+          Consulta la API pública de Rick and Morty, busca por nombre, filtra por estado y disfruta de un
+          modo oscuro persistente.
+        </p>
+      </section>
+
+      <form id="search-form" class="filters" autocomplete="off" novalidate>
+        <div class="field">
+          <label class="field__label" for="name-input">Nombre del personaje</label>
+          <div class="field__control">
+            <input
+              id="name-input"
+              class="field__input"
+              type="text"
+              name="name"
+              placeholder="Ej. Rick Sanchez"
+              maxlength="40"
+            />
+          </div>
+        </div>
+        <div class="field field--compact">
+          <label class="field__label" for="status-filter">Estado</label>
+          <div class="field__control">
+            <select id="status-filter" class="field__select" name="status">
+              <option value="">Todos</option>
+              <option value="alive">Vivo</option>
+              <option value="dead">Muerto</option>
+              <option value="unknown">Desconocido</option>
+            </select>
+          </div>
+        </div>
+        <div class="filters__actions">
+          <button class="button button--primary" type="submit">Buscar</button>
+          <button class="button button--ghost" type="reset" id="clear-button">Limpiar</button>
+        </div>
+      </form>
+
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+
+      <section
+        id="results"
+        class="cards-grid"
+        aria-label="Resultados de personajes"
+        aria-live="polite"
+      ></section>
+    </main>
+
+    <template id="card-template">
+      <article class="card">
+        <div class="card__media">
+          <img class="card__image" src="" alt="" loading="lazy" />
+        </div>
+        <div class="card__body">
+          <header class="card__header">
+            <h3 class="card__title"></h3>
+            <span class="badge" data-type="status"></span>
+          </header>
+          <dl class="card__meta">
+            <div class="card__meta-item">
+              <dt>Especie</dt>
+              <dd data-field="species"></dd>
+            </div>
+            <div class="card__meta-item">
+              <dt>Origen</dt>
+              <dd data-field="origin"></dd>
+            </div>
+            <div class="card__meta-item">
+              <dt>Ubicación</dt>
+              <dd data-field="location"></dd>
+            </div>
+            <div class="card__meta-item">
+              <dt>Apariciones</dt>
+              <dd data-field="appearances"></dd>
+            </div>
+          </dl>
+        </div>
+      </article>
+    </template>
+
+    <footer class="site-footer">
+      <p>
+        Desarrollado como proyecto integrador del módulo JavaScript Junior Developer.
+        <a
+          class="site-footer__link"
+          href="https://rickandmortyapi.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          API Rick and Morty
+        </a>
+      </p>
+    </footer>
+  </body>
+</html>
+
